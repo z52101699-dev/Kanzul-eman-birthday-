@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Kanzul Eman</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #ffc3a0, #ffdde1);
+    background-size: 600% 600%;
+    animation: bgMove 15s infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    margin-top: 70px;
+    background: rgba(0,0,0,0.35);
+    padding: 40px;
+    border-radius: 25px;
+    display: inline-block;
+    animation: float 4s infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 50px;
+    color: #ffe066;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4b5c;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1e3c;
+}
+
+#msg {
+    font-size: 22px;
+    margin-top: 20px;
+    color: #fff9c4;
+}
+
+/* Cake with candles */
+.cake {
+    font-size: 80px;
+    animation: cakeMove 2s infinite alternate;
+    position: relative;
+}
+
+.candle {
+    position: absolute;
+    top: -40px;
+    font-size: 30px;
+    animation: flicker 1s infinite alternate;
+}
+
+@keyframes cakeMove {
+    from {transform: scale(1);}
+    to {transform: scale(1.1);}
+}
+
+@keyframes flicker {
+    0% {opacity: 0.6;}
+    50% {opacity: 1;}
+    100% {opacity: 0.6;}
+}
+
+/* Fireworks */
+.fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-size: 30px;
+    animation: fire 1s infinite;
+}
+
+@keyframes fire {
+    0% {opacity: 0;}
+    50% {opacity: 1;}
+    100% {opacity: 0;}
+}
+
+/* Confetti */
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    opacity: 0.8;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fireworks -->
+<div class="fireworks">🎆 ✨ 🎇 ✨ 🎆</div>
+
+<div class="container">
+    <h1>Happy Birthday 🎉</h1>
+    <h2>Kanzul Eman 💖</h2>
+
+    <!-- Cake with candles -->
+    <div class="cake">
+        🎂
+        <div class="candle" style="left:15px;">🕯️</div>
+        <div class="candle" style="left:45px;">🕯️</div>
+        <div class="candle" style="left:75px;">🕯️</div>
+    </div>
+
+    <p>
+        Dear Kanzul Eman,<br><br>
+        May your birthday be filled with happiness, smiles, and love.<br>
+        You are not only my sister but also my best friend.<br>
+        May Allah bless you with success, health, and a beautiful life.
+    </p>
+
+    <p style="font-size:24px;">Best Wishes From</p>
+    <h2>❤️ Shahroz ❤️</h2>
+
+    <button onclick="showMsg()">Click for Surprise 🎁</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+// Surprise message
+function showMsg() {
+    document.getElementById("msg").innerHTML = 
+    "🎉 Happy Birthday Kanzul Eman! May Allah bless you always. 🎉";
+}
+
+// Confetti generator
+function createConfetti() {
+    const colors = ['#FF0A54','#FF477E','#FF7096','#FF85A1','#FBB1B7','#F9BEC7','#F6CED8','#E0A3A3','#FFD6D6'];
+    for(let i=0;i<100;i++){
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.animationDuration = (Math.random()*3 + 2) + 's';
+        confetti.style.width = confetti.style.height = (Math.random()*10 + 5) + 'px';
+        document.body.appendChild(confetti);
+        setTimeout(()=>{ confetti.remove() }, 5000);
+    }
+}
+
+// Trigger confetti every 1.5s
+setInterval(createConfetti, 1500);
+</script>
+
+</body>
+</html>
